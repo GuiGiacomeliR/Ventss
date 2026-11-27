@@ -1,0 +1,1221 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system — "Brasa": cozy dark, warm espresso surfaces, ember amber accent.
+ * The app is dark-only; :root holds the dark values.
+ */
+
+@theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-bubble: var(--bubble);
+  --color-bubble-foreground: var(--bubble-foreground);
+  --color-logo: var(--logo-bg);
+  --color-logo-foreground: var(--logo-fg);
+  --color-composer: var(--composer);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --shadow-composer: var(--shadow-composer-value);
+  --shadow-ember: var(--shadow-ember-value);
+}
+
+:root {
+  /* The logo and the user's chat bubbles follow the chosen color. */
+  --logo-bg: var(--primary);
+  --logo-fg: var(--primary-foreground);
+  --bubble-foreground: var(--accent-foreground);
+  /* "Criar sua própria cor" values; set inline on <html> from the profile. */
+  --c-bg: #2e1f14;
+  --c-fg: #ffffff;
+  --c-bubble: #4a3424;
+  --c-bubble-fg: #ffffff;
+  --c-logo: #e0a800;
+  --c-logo-fg: #1b1b1b;
+  --c-btn: #e0a800;
+  --c-btn-fg: #1b1b1b;
+  /* Ventss palette: brown surfaces, dark yellow accent, white text */
+  --radius: 0.875rem;
+  --background: oklch(0.24 0.035 55);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.04 55);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.04 55);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.76 0.15 82);
+  --primary-glow: oklch(0.68 0.15 72);
+  --primary-foreground: oklch(0.24 0.045 50);
+  --secondary: oklch(0.31 0.042 55);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.04 55);
+  --muted-foreground: oklch(0.78 0.025 80);
+  --accent: oklch(0.32 0.045 55);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.045 55);
+  --input: oklch(0.38 0.045 55);
+  --ring: oklch(0.76 0.15 82 / 55%);
+  --bubble: oklch(0.34 0.05 55);
+  --composer: oklch(0.29 0.04 55);
+  --chart-1: oklch(0.76 0.15 82);
+  --chart-2: oklch(0.68 0.15 72);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.1 50);
+  --sidebar: oklch(0.2 0.03 52);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.76 0.15 82);
+  --sidebar-primary-foreground: oklch(0.24 0.045 50);
+  --sidebar-accent: oklch(0.28 0.04 55);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.04 55);
+  --sidebar-ring: oklch(0.76 0.15 82 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.76 0.15 82 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.02 50 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.68 0.15 72 / 45%);
+}
+
+/* App color themes chosen in the profile. "default" repeats :root so swatches can preview it anywhere. */
+[data-theme="default"] {
+  --background: oklch(0.24 0.035 55);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.04 55);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.04 55);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.76 0.15 82);
+  --primary-glow: oklch(0.68 0.15 72);
+  --primary-foreground: oklch(0.24 0.045 50);
+  --secondary: oklch(0.31 0.042 55);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.04 55);
+  --muted-foreground: oklch(0.78 0.025 80);
+  --accent: oklch(0.32 0.045 55);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.045 55);
+  --input: oklch(0.38 0.045 55);
+  --ring: oklch(0.76 0.15 82 / 55%);
+  --bubble: oklch(0.34 0.05 55);
+  --composer: oklch(0.29 0.04 55);
+  --chart-1: oklch(0.76 0.15 82);
+  --chart-2: oklch(0.68 0.15 72);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.1 50);
+  --sidebar: oklch(0.2 0.03 52);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.76 0.15 82);
+  --sidebar-primary-foreground: oklch(0.24 0.045 50);
+  --sidebar-accent: oklch(0.28 0.04 55);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.04 55);
+  --sidebar-ring: oklch(0.76 0.15 82 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.76 0.15 82 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.02 50 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.68 0.15 72 / 45%);
+}
+[data-theme="floresta"] {
+  --background: oklch(0.24 0.032 160);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.036 160);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.036 160);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.74 0.13 150);
+  --primary-glow: oklch(0.66 0.13 140);
+  --primary-foreground: oklch(0.24 0.041 160);
+  --secondary: oklch(0.31 0.038 160);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.036 160);
+  --muted-foreground: oklch(0.78 0.023 160);
+  --accent: oklch(0.32 0.041 160);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.041 160);
+  --input: oklch(0.38 0.041 160);
+  --ring: oklch(0.74 0.13 150 / 55%);
+  --bubble: oklch(0.34 0.045 160);
+  --composer: oklch(0.29 0.036 160);
+  --chart-1: oklch(0.74 0.13 150);
+  --chart-2: oklch(0.66 0.13 140);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.09 160);
+  --sidebar: oklch(0.2 0.027 160);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.74 0.13 150);
+  --sidebar-primary-foreground: oklch(0.24 0.041 160);
+  --sidebar-accent: oklch(0.28 0.036 160);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.036 160);
+  --sidebar-ring: oklch(0.74 0.13 150 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.74 0.13 150 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.018 160 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.66 0.13 140 / 45%);
+}
+[data-theme="oceano"] {
+  --background: oklch(0.24 0.035 245);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.04 245);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.04 245);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.74 0.12 225);
+  --primary-glow: oklch(0.66 0.12 215);
+  --primary-foreground: oklch(0.24 0.045 245);
+  --secondary: oklch(0.31 0.042 245);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.04 245);
+  --muted-foreground: oklch(0.78 0.025 245);
+  --accent: oklch(0.32 0.045 245);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.045 245);
+  --input: oklch(0.38 0.045 245);
+  --ring: oklch(0.74 0.12 225 / 55%);
+  --bubble: oklch(0.34 0.05 245);
+  --composer: oklch(0.29 0.04 245);
+  --chart-1: oklch(0.74 0.12 225);
+  --chart-2: oklch(0.66 0.12 215);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.1 245);
+  --sidebar: oklch(0.2 0.03 245);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.74 0.12 225);
+  --sidebar-primary-foreground: oklch(0.24 0.045 245);
+  --sidebar-accent: oklch(0.28 0.04 245);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.04 245);
+  --sidebar-ring: oklch(0.74 0.12 225 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.74 0.12 225 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.02 245 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.66 0.12 215 / 45%);
+}
+[data-theme="lavanda"] {
+  --background: oklch(0.24 0.035 295);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.04 295);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.04 295);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.75 0.13 300);
+  --primary-glow: oklch(0.67 0.13 290);
+  --primary-foreground: oklch(0.24 0.045 295);
+  --secondary: oklch(0.31 0.042 295);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.04 295);
+  --muted-foreground: oklch(0.78 0.025 295);
+  --accent: oklch(0.32 0.045 295);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.045 295);
+  --input: oklch(0.38 0.045 295);
+  --ring: oklch(0.75 0.13 300 / 55%);
+  --bubble: oklch(0.34 0.05 295);
+  --composer: oklch(0.29 0.04 295);
+  --chart-1: oklch(0.75 0.13 300);
+  --chart-2: oklch(0.67 0.13 290);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.1 295);
+  --sidebar: oklch(0.2 0.03 295);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.75 0.13 300);
+  --sidebar-primary-foreground: oklch(0.24 0.045 295);
+  --sidebar-accent: oklch(0.28 0.04 295);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.04 295);
+  --sidebar-ring: oklch(0.75 0.13 300 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.75 0.13 300 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.02 295 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.67 0.13 290 / 45%);
+}
+[data-theme="rosa"] {
+  --background: oklch(0.24 0.032 355);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.036 355);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.036 355);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.76 0.13 5);
+  --primary-glow: oklch(0.68 0.13 -5);
+  --primary-foreground: oklch(0.24 0.041 355);
+  --secondary: oklch(0.31 0.038 355);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.036 355);
+  --muted-foreground: oklch(0.78 0.023 355);
+  --accent: oklch(0.32 0.041 355);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.041 355);
+  --input: oklch(0.38 0.041 355);
+  --ring: oklch(0.76 0.13 5 / 55%);
+  --bubble: oklch(0.34 0.045 355);
+  --composer: oklch(0.29 0.036 355);
+  --chart-1: oklch(0.76 0.13 5);
+  --chart-2: oklch(0.68 0.13 -5);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.09 355);
+  --sidebar: oklch(0.2 0.027 355);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.76 0.13 5);
+  --sidebar-primary-foreground: oklch(0.24 0.041 355);
+  --sidebar-accent: oklch(0.28 0.036 355);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.036 355);
+  --sidebar-ring: oklch(0.76 0.13 5 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.76 0.13 5 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.018 355 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.68 0.13 -5 / 45%);
+}
+[data-theme="terracota"] {
+  --background: oklch(0.24 0.039 35);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.044 35);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.044 35);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.7 0.15 40);
+  --primary-glow: oklch(0.62 0.15 30);
+  --primary-foreground: oklch(0.24 0.05 35);
+  --secondary: oklch(0.31 0.046 35);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.044 35);
+  --muted-foreground: oklch(0.78 0.028 35);
+  --accent: oklch(0.32 0.05 35);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.05 35);
+  --input: oklch(0.38 0.05 35);
+  --ring: oklch(0.7 0.15 40 / 55%);
+  --bubble: oklch(0.34 0.055 35);
+  --composer: oklch(0.29 0.044 35);
+  --chart-1: oklch(0.7 0.15 40);
+  --chart-2: oklch(0.62 0.15 30);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.11 35);
+  --sidebar: oklch(0.2 0.033 35);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.7 0.15 40);
+  --sidebar-primary-foreground: oklch(0.24 0.05 35);
+  --sidebar-accent: oklch(0.28 0.044 35);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.044 35);
+  --sidebar-ring: oklch(0.7 0.15 40 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.7 0.15 40 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.022 35 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.62 0.15 30 / 45%);
+}
+[data-theme="noite"] {
+  --background: oklch(0.24 0.016 265);
+  --foreground: oklch(0.98 0.005 90);
+  --card: oklch(0.28 0.018 265);
+  --card-foreground: oklch(0.98 0.005 90);
+  --popover: oklch(0.29 0.018 265);
+  --popover-foreground: oklch(0.98 0.005 90);
+  --primary: oklch(0.82 0.06 250);
+  --primary-glow: oklch(0.74 0.06 240);
+  --primary-foreground: oklch(0.24 0.02 265);
+  --secondary: oklch(0.31 0.019 265);
+  --secondary-foreground: oklch(0.97 0.005 90);
+  --muted: oklch(0.3 0.018 265);
+  --muted-foreground: oklch(0.78 0.011 265);
+  --accent: oklch(0.32 0.02 265);
+  --accent-foreground: oklch(0.99 0.004 90);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0.005 90);
+  --border: oklch(0.36 0.02 265);
+  --input: oklch(0.38 0.02 265);
+  --ring: oklch(0.82 0.06 250 / 55%);
+  --bubble: oklch(0.34 0.023 265);
+  --composer: oklch(0.29 0.018 265);
+  --chart-1: oklch(0.82 0.06 250);
+  --chart-2: oklch(0.74 0.06 240);
+  --chart-3: oklch(0.65 0.08 150);
+  --chart-4: oklch(0.85 0.1 90);
+  --chart-5: oklch(0.55 0.045 265);
+  --sidebar: oklch(0.2 0.013 265);
+  --sidebar-foreground: oklch(0.96 0.006 90);
+  --sidebar-primary: oklch(0.82 0.06 250);
+  --sidebar-primary-foreground: oklch(0.24 0.02 265);
+  --sidebar-accent: oklch(0.28 0.018 265);
+  --sidebar-accent-foreground: oklch(0.99 0.004 90);
+  --sidebar-border: oklch(0.3 0.018 265);
+  --sidebar-ring: oklch(0.82 0.06 250 / 55%);
+
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.82 0.06 250 / 10%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -12px oklch(0.1 0.009 265 / 70%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(0.74 0.06 240 / 45%);
+}
+
+/* Light mode: same color families on light surfaces. Generated from each dark theme's hues. */
+[data-mode="light"] {
+  color-scheme: light;
+}
+[data-mode="light"],
+[data-mode="light"] [data-theme="default"],
+[data-mode="light"][data-theme="default"] {
+  --background: oklch(0.965 0.012 55);
+  --foreground: oklch(0.24 0.032 55);
+  --card: oklch(0.99 0.007 55);
+  --card-foreground: oklch(0.24 0.032 55);
+  --popover: oklch(0.99 0.007 55);
+  --popover-foreground: oklch(0.24 0.032 55);
+  --primary: oklch(0.58 0.15 82);
+  --primary-glow: oklch(0.52 0.15 74);
+  --primary-foreground: oklch(0.99 0.004 90);
+  --secondary: oklch(0.93 0.018 55);
+  --secondary-foreground: oklch(0.24 0.032 55);
+  --muted: oklch(0.93 0.016 55);
+  --muted-foreground: oklch(0.47 0.028 55);
+  --accent: oklch(0.91 0.021 55);
+  --accent-foreground: oklch(0.2 0.032 55);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.004 90);
+  --border: oklch(0.86 0.019 55);
+  --input: oklch(0.84 0.019 55);
+  --ring: oklch(0.58 0.15 82 / 55%);
+  --bubble: oklch(0.9 0.026 55);
+  --composer: oklch(0.995 0.005 55);
+  --sidebar: oklch(0.935 0.016 55);
+  --sidebar-foreground: oklch(0.24 0.032 55);
+  --sidebar-primary: oklch(0.58 0.15 82);
+  --sidebar-primary-foreground: oklch(0.99 0.004 90);
+  --sidebar-accent: oklch(0.895 0.021 55);
+  --sidebar-accent-foreground: oklch(0.2 0.032 55);
+  --sidebar-border: oklch(0.87 0.019 55);
+  --sidebar-ring: oklch(0.58 0.15 82 / 55%);
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.58 0.15 82 / 12%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -14px oklch(0.3 0.03 55 / 22%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0.52 0.15 74 / 40%);
+}
+[data-mode="light"] [data-theme="floresta"],
+[data-mode="light"][data-theme="floresta"] {
+  --background: oklch(0.965 0.011 160);
+  --foreground: oklch(0.24 0.029 160);
+  --card: oklch(0.99 0.006 160);
+  --card-foreground: oklch(0.24 0.029 160);
+  --popover: oklch(0.99 0.006 160);
+  --popover-foreground: oklch(0.24 0.029 160);
+  --primary: oklch(0.58 0.13 150);
+  --primary-glow: oklch(0.52 0.13 142);
+  --primary-foreground: oklch(0.99 0.004 90);
+  --secondary: oklch(0.93 0.016 160);
+  --secondary-foreground: oklch(0.24 0.029 160);
+  --muted: oklch(0.93 0.014 160);
+  --muted-foreground: oklch(0.47 0.026 160);
+  --accent: oklch(0.91 0.019 160);
+  --accent-foreground: oklch(0.2 0.029 160);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.004 90);
+  --border: oklch(0.86 0.018 160);
+  --input: oklch(0.84 0.018 160);
+  --ring: oklch(0.58 0.13 150 / 55%);
+  --bubble: oklch(0.9 0.024 160);
+  --composer: oklch(0.995 0.005 160);
+  --sidebar: oklch(0.935 0.014 160);
+  --sidebar-foreground: oklch(0.24 0.029 160);
+  --sidebar-primary: oklch(0.58 0.13 150);
+  --sidebar-primary-foreground: oklch(0.99 0.004 90);
+  --sidebar-accent: oklch(0.895 0.019 160);
+  --sidebar-accent-foreground: oklch(0.2 0.029 160);
+  --sidebar-border: oklch(0.87 0.018 160);
+  --sidebar-ring: oklch(0.58 0.13 150 / 55%);
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.58 0.13 150 / 12%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -14px oklch(0.3 0.03 160 / 22%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0.52 0.13 142 / 40%);
+}
+[data-mode="light"] [data-theme="oceano"],
+[data-mode="light"][data-theme="oceano"] {
+  --background: oklch(0.965 0.012 245);
+  --foreground: oklch(0.24 0.032 245);
+  --card: oklch(0.99 0.007 245);
+  --card-foreground: oklch(0.24 0.032 245);
+  --popover: oklch(0.99 0.007 245);
+  --popover-foreground: oklch(0.24 0.032 245);
+  --primary: oklch(0.58 0.12 225);
+  --primary-glow: oklch(0.52 0.12 217);
+  --primary-foreground: oklch(0.99 0.004 90);
+  --secondary: oklch(0.93 0.018 245);
+  --secondary-foreground: oklch(0.24 0.032 245);
+  --muted: oklch(0.93 0.016 245);
+  --muted-foreground: oklch(0.47 0.028 245);
+  --accent: oklch(0.91 0.021 245);
+  --accent-foreground: oklch(0.2 0.032 245);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.004 90);
+  --border: oklch(0.86 0.019 245);
+  --input: oklch(0.84 0.019 245);
+  --ring: oklch(0.58 0.12 225 / 55%);
+  --bubble: oklch(0.9 0.026 245);
+  --composer: oklch(0.995 0.005 245);
+  --sidebar: oklch(0.935 0.016 245);
+  --sidebar-foreground: oklch(0.24 0.032 245);
+  --sidebar-primary: oklch(0.58 0.12 225);
+  --sidebar-primary-foreground: oklch(0.99 0.004 90);
+  --sidebar-accent: oklch(0.895 0.021 245);
+  --sidebar-accent-foreground: oklch(0.2 0.032 245);
+  --sidebar-border: oklch(0.87 0.019 245);
+  --sidebar-ring: oklch(0.58 0.12 225 / 55%);
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.58 0.12 225 / 12%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -14px oklch(0.3 0.03 245 / 22%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0.52 0.12 217 / 40%);
+}
+[data-mode="light"] [data-theme="lavanda"],
+[data-mode="light"][data-theme="lavanda"] {
+  --background: oklch(0.965 0.012 295);
+  --foreground: oklch(0.24 0.032 295);
+  --card: oklch(0.99 0.007 295);
+  --card-foreground: oklch(0.24 0.032 295);
+  --popover: oklch(0.99 0.007 295);
+  --popover-foreground: oklch(0.24 0.032 295);
+  --primary: oklch(0.58 0.13 300);
+  --primary-glow: oklch(0.52 0.13 292);
+  --primary-foreground: oklch(0.99 0.004 90);
+  --secondary: oklch(0.93 0.018 295);
+  --secondary-foreground: oklch(0.24 0.032 295);
+  --muted: oklch(0.93 0.016 295);
+  --muted-foreground: oklch(0.47 0.028 295);
+  --accent: oklch(0.91 0.021 295);
+  --accent-foreground: oklch(0.2 0.032 295);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.004 90);
+  --border: oklch(0.86 0.019 295);
+  --input: oklch(0.84 0.019 295);
+  --ring: oklch(0.58 0.13 300 / 55%);
+  --bubble: oklch(0.9 0.026 295);
+  --composer: oklch(0.995 0.005 295);
+  --sidebar: oklch(0.935 0.016 295);
+  --sidebar-foreground: oklch(0.24 0.032 295);
+  --sidebar-primary: oklch(0.58 0.13 300);
+  --sidebar-primary-foreground: oklch(0.99 0.004 90);
+  --sidebar-accent: oklch(0.895 0.021 295);
+  --sidebar-accent-foreground: oklch(0.2 0.032 295);
+  --sidebar-border: oklch(0.87 0.019 295);
+  --sidebar-ring: oklch(0.58 0.13 300 / 55%);
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.58 0.13 300 / 12%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -14px oklch(0.3 0.03 295 / 22%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0.52 0.13 292 / 40%);
+}
+[data-mode="light"] [data-theme="rosa"],
+[data-mode="light"][data-theme="rosa"] {
+  --background: oklch(0.965 0.011 355);
+  --foreground: oklch(0.24 0.029 355);
+  --card: oklch(0.99 0.006 355);
+  --card-foreground: oklch(0.24 0.029 355);
+  --popover: oklch(0.99 0.006 355);
+  --popover-foreground: oklch(0.24 0.029 355);
+  --primary: oklch(0.58 0.13 5);
+  --primary-glow: oklch(0.52 0.13 -3);
+  --primary-foreground: oklch(0.99 0.004 90);
+  --secondary: oklch(0.93 0.016 355);
+  --secondary-foreground: oklch(0.24 0.029 355);
+  --muted: oklch(0.93 0.014 355);
+  --muted-foreground: oklch(0.47 0.026 355);
+  --accent: oklch(0.91 0.019 355);
+  --accent-foreground: oklch(0.2 0.029 355);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.004 90);
+  --border: oklch(0.86 0.018 355);
+  --input: oklch(0.84 0.018 355);
+  --ring: oklch(0.58 0.13 5 / 55%);
+  --bubble: oklch(0.9 0.024 355);
+  --composer: oklch(0.995 0.005 355);
+  --sidebar: oklch(0.935 0.014 355);
+  --sidebar-foreground: oklch(0.24 0.029 355);
+  --sidebar-primary: oklch(0.58 0.13 5);
+  --sidebar-primary-foreground: oklch(0.99 0.004 90);
+  --sidebar-accent: oklch(0.895 0.019 355);
+  --sidebar-accent-foreground: oklch(0.2 0.029 355);
+  --sidebar-border: oklch(0.87 0.018 355);
+  --sidebar-ring: oklch(0.58 0.13 5 / 55%);
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.58 0.13 5 / 12%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -14px oklch(0.3 0.03 355 / 22%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0.52 0.13 -3 / 40%);
+}
+[data-mode="light"] [data-theme="terracota"],
+[data-mode="light"][data-theme="terracota"] {
+  --background: oklch(0.965 0.014 35);
+  --foreground: oklch(0.24 0.035 35);
+  --card: oklch(0.99 0.008 35);
+  --card-foreground: oklch(0.24 0.035 35);
+  --popover: oklch(0.99 0.008 35);
+  --popover-foreground: oklch(0.24 0.035 35);
+  --primary: oklch(0.58 0.15 40);
+  --primary-glow: oklch(0.52 0.15 32);
+  --primary-foreground: oklch(0.99 0.004 90);
+  --secondary: oklch(0.93 0.019 35);
+  --secondary-foreground: oklch(0.24 0.035 35);
+  --muted: oklch(0.93 0.018 35);
+  --muted-foreground: oklch(0.47 0.031 35);
+  --accent: oklch(0.91 0.023 35);
+  --accent-foreground: oklch(0.2 0.035 35);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.004 90);
+  --border: oklch(0.86 0.021 35);
+  --input: oklch(0.84 0.021 35);
+  --ring: oklch(0.58 0.15 40 / 55%);
+  --bubble: oklch(0.9 0.029 35);
+  --composer: oklch(0.995 0.006 35);
+  --sidebar: oklch(0.935 0.018 35);
+  --sidebar-foreground: oklch(0.24 0.035 35);
+  --sidebar-primary: oklch(0.58 0.15 40);
+  --sidebar-primary-foreground: oklch(0.99 0.004 90);
+  --sidebar-accent: oklch(0.895 0.023 35);
+  --sidebar-accent-foreground: oklch(0.2 0.035 35);
+  --sidebar-border: oklch(0.87 0.021 35);
+  --sidebar-ring: oklch(0.58 0.15 40 / 55%);
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.58 0.15 40 / 12%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -14px oklch(0.3 0.03 35 / 22%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0.52 0.15 32 / 40%);
+}
+[data-mode="light"] [data-theme="noite"],
+[data-mode="light"][data-theme="noite"] {
+  --background: oklch(0.965 0.006 265);
+  --foreground: oklch(0.24 0.014 265);
+  --card: oklch(0.99 0.003 265);
+  --card-foreground: oklch(0.24 0.014 265);
+  --popover: oklch(0.99 0.003 265);
+  --popover-foreground: oklch(0.24 0.014 265);
+  --primary: oklch(0.58 0.06 250);
+  --primary-glow: oklch(0.52 0.06 242);
+  --primary-foreground: oklch(0.99 0.004 90);
+  --secondary: oklch(0.93 0.008 265);
+  --secondary-foreground: oklch(0.24 0.014 265);
+  --muted: oklch(0.93 0.007 265);
+  --muted-foreground: oklch(0.47 0.013 265);
+  --accent: oklch(0.91 0.01 265);
+  --accent-foreground: oklch(0.2 0.014 265);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0.004 90);
+  --border: oklch(0.86 0.009 265);
+  --input: oklch(0.84 0.009 265);
+  --ring: oklch(0.58 0.06 250 / 55%);
+  --bubble: oklch(0.9 0.012 265);
+  --composer: oklch(0.995 0.002 265);
+  --sidebar: oklch(0.935 0.007 265);
+  --sidebar-foreground: oklch(0.24 0.014 265);
+  --sidebar-primary: oklch(0.58 0.06 250);
+  --sidebar-primary-foreground: oklch(0.99 0.004 90);
+  --sidebar-accent: oklch(0.895 0.01 265);
+  --sidebar-accent-foreground: oklch(0.2 0.014 265);
+  --sidebar-border: oklch(0.87 0.009 265);
+  --sidebar-ring: oklch(0.58 0.06 250 / 55%);
+  --gradient-hearth: radial-gradient(
+    60% 50% at 50% 0%,
+    oklch(0.58 0.06 250 / 12%) 0%,
+    transparent 70%
+  );
+  --shadow-composer-value: 0 10px 40px -14px oklch(0.3 0.03 265 / 22%),
+    0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0.52 0.06 242 / 40%);
+}
+
+/* Xadrez: black and white. */
+[data-theme="xadrez"] {
+  --background: oklch(0.16 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.2 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.21 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.97 0 0);
+  --primary-glow: oklch(0.84 0 0);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.24 0 0);
+  --secondary-foreground: oklch(0.97 0 0);
+  --muted: oklch(0.23 0 0);
+  --muted-foreground: oklch(0.72 0 0);
+  --accent: oklch(0.26 0 0);
+  --accent-foreground: oklch(0.99 0 0);
+  --destructive: oklch(0.66 0.17 30);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.32 0 0);
+  --input: oklch(0.34 0 0);
+  --ring: oklch(0.97 0 0 / 55%);
+  --bubble: oklch(0.27 0 0);
+  --composer: oklch(0.21 0 0);
+  --sidebar: oklch(0.12 0 0);
+  --sidebar-foreground: oklch(0.96 0 0);
+  --sidebar-primary: oklch(0.97 0 0);
+  --sidebar-primary-foreground: oklch(0.15 0 0);
+  --sidebar-accent: oklch(0.2 0 0);
+  --sidebar-accent-foreground: oklch(0.99 0 0);
+  --sidebar-border: oklch(0.24 0 0);
+  --sidebar-ring: oklch(0.97 0 0 / 55%);
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(60% 50% at 50% 0%, oklch(1 0 0 / 7%) 0%, transparent 70%);
+  --shadow-composer-value: 0 10px 40px -12px oklch(0 0 0 / 70%), 0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px oklch(1 0 0 / 22%);
+}
+[data-mode="light"] [data-theme="xadrez"],
+[data-mode="light"][data-theme="xadrez"] {
+  --background: oklch(0.985 0 0);
+  --foreground: oklch(0.15 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0 0);
+  --primary: oklch(0.17 0 0);
+  --primary-glow: oklch(0.32 0 0);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.94 0 0);
+  --secondary-foreground: oklch(0.15 0 0);
+  --muted: oklch(0.94 0 0);
+  --muted-foreground: oklch(0.45 0 0);
+  --accent: oklch(0.92 0 0);
+  --accent-foreground: oklch(0.12 0 0);
+  --destructive: oklch(0.55 0.2 28);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: oklch(0.86 0 0);
+  --input: oklch(0.84 0 0);
+  --ring: oklch(0.17 0 0 / 45%);
+  --bubble: oklch(0.92 0 0);
+  --composer: oklch(1 0 0);
+  --sidebar: oklch(0.955 0 0);
+  --sidebar-foreground: oklch(0.15 0 0);
+  --sidebar-primary: oklch(0.17 0 0);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.9 0 0);
+  --sidebar-accent-foreground: oklch(0.12 0 0);
+  --sidebar-border: oklch(0.88 0 0);
+  --sidebar-ring: oklch(0.17 0 0 / 45%);
+  --gradient-hearth: radial-gradient(60% 50% at 50% 0%, oklch(0 0 0 / 5%) 0%, transparent 70%);
+  --shadow-composer-value: 0 10px 40px -14px oklch(0 0 0 / 18%), 0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 26px -10px oklch(0 0 0 / 35%);
+}
+/* Criar sua própria cor: built from the person's 4 colors (works in light and dark). */
+[data-theme="custom"],
+[data-mode="light"] [data-theme="custom"],
+[data-mode="light"][data-theme="custom"] {
+  --background: var(--c-bg);
+  --foreground: var(--c-fg);
+  --card: color-mix(in oklch, var(--c-bg) 91%, var(--c-fg));
+  --card-foreground: var(--c-fg);
+  --popover: color-mix(in oklch, var(--c-bg) 89%, var(--c-fg));
+  --popover-foreground: var(--c-fg);
+  --primary: var(--c-btn);
+  --primary-glow: color-mix(in oklch, var(--c-btn) 80%, black);
+  --primary-foreground: var(--c-btn-fg);
+  --secondary: color-mix(in oklch, var(--c-bg) 86%, var(--c-fg));
+  --secondary-foreground: var(--c-fg);
+  --muted: color-mix(in oklch, var(--c-bg) 88%, var(--c-fg));
+  --muted-foreground: color-mix(in oklch, var(--c-fg) 68%, var(--c-bg));
+  --accent: color-mix(in oklch, var(--c-bg) 84%, var(--c-fg));
+  --accent-foreground: var(--c-fg);
+  --destructive: oklch(0.62 0.19 29);
+  --destructive-foreground: oklch(0.99 0 0);
+  --border: color-mix(in oklch, var(--c-bg) 78%, var(--c-fg));
+  --input: color-mix(in oklch, var(--c-bg) 75%, var(--c-fg));
+  --ring: color-mix(in oklch, var(--c-btn) 55%, transparent);
+  --bubble: var(--c-bubble);
+  --bubble-foreground: var(--c-bubble-fg);
+  --composer: color-mix(in oklch, var(--c-bg) 90%, var(--c-fg));
+  --logo-bg: var(--c-logo);
+  --logo-fg: var(--c-logo-fg);
+  --sidebar: color-mix(in oklch, var(--c-bg) 94%, black);
+  --sidebar-foreground: var(--c-fg);
+  --sidebar-primary: var(--c-btn);
+  --sidebar-primary-foreground: var(--c-btn-fg);
+  --sidebar-accent: color-mix(in oklch, var(--c-bg) 86%, var(--c-fg));
+  --sidebar-accent-foreground: var(--c-fg);
+  --sidebar-border: color-mix(in oklch, var(--c-bg) 82%, var(--c-fg));
+  --sidebar-ring: color-mix(in oklch, var(--c-btn) 55%, transparent);
+  --gradient-ember: linear-gradient(135deg, var(--primary), var(--primary-glow));
+  --gradient-hearth: radial-gradient(60% 50% at 50% 0%, color-mix(in oklch, var(--c-btn) 10%, transparent) 0%, transparent 70%);
+  --shadow-composer-value: 0 10px 40px -12px oklch(0 0 0 / 35%), 0 0 0 1px var(--border);
+  --shadow-ember-value: 0 8px 30px -8px color-mix(in oklch, var(--c-btn) 40%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  /* Font chosen in Configurações (data-font on <html>, see src/lib/settings.ts). */
+  html[data-font="arial"] {
+    --font-sans: Arial, Helvetica, sans-serif;
+    --font-display: Arial, Helvetica, sans-serif;
+  }
+  html[data-font="times"] {
+    --font-sans: "Times New Roman", Times, serif;
+    --font-display: "Times New Roman", Times, serif;
+  }
+  html[data-font="verdana"] {
+    --font-sans: Verdana, Geneva, sans-serif;
+    --font-display: Verdana, Geneva, sans-serif;
+  }
+
+  /* "Reduzir animações" in Configurações. */
+  html[data-motion="reduce"] *,
+  html[data-motion="reduce"] *::before,
+  html[data-motion="reduce"] *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 35%, transparent);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+}
+
+@utility bg-ember {
+  background-image: var(--gradient-ember);
+}
+
+@utility bg-hearth {
+  background-image: var(--gradient-hearth);
+}
+
+@utility text-ember {
+  background-image: var(--gradient-ember);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes ember-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+@utility animate-ember {
+  animation: ember-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-rise {
+  animation: rise-in 0.35s ease-out both;
+}
+
+/* VIP companions: idle bob for the pixel sprite, and a hop when cared for */
+@keyframes sprite-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@utility animate-bob {
+  animation: sprite-bob 2.4s steps(4, end) infinite;
+}
+
+@keyframes sprite-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-18px) scale(1.04);
+  }
+}
+
+@utility animate-hop {
+  animation: sprite-hop 0.5s steps(5, end) 1;
+}
+
+/* "Brincar": a playful spin-and-bounce, different from the other care actions */
+@keyframes sprite-play {
+  0% { transform: translateY(0) rotate(0deg) scale(1); }
+  20% { transform: translateY(-28px) rotate(-12deg) scale(1.05); }
+  40% { transform: translateY(0) rotate(0deg) scale(0.95, 1.05); }
+  60% { transform: translateY(-18px) rotate(180deg); }
+  80% { transform: translateY(0) rotate(360deg) scale(1.05, 0.95); }
+  100% { transform: translateY(0) rotate(360deg) scale(1); }
+}
+
+@utility animate-play {
+  animation: sprite-play 0.9s ease-in-out 1;
+}
+
+[data-motion="reduce"] .animate-play {
+  animation: none;
+}
+
+/* VIP pet house scene (illustration colors) */
+.home-scene { background: linear-gradient(#8ecdf5, #d7efff 60%); container-type: inline-size; }
+.home-sun { background: radial-gradient(circle, #ffe680 40%, #ffc93c); box-shadow: 0 0 40px 10px #ffe68088; animation: home-pulse 4s ease-in-out infinite; }
+.home-cloud { background: #ffffffdd; box-shadow: 14px -8px 0 2px #ffffffdd; animation: home-drift linear infinite; left: -25%; }
+.home-hill { background: #6fbf73; }
+.home-grass { background: linear-gradient(#5aa95e, #3f8a45); }
+.home-window { background: linear-gradient(#fff6c2, #ffd966); animation: home-glow 3s ease-in-out infinite; }
+.home-smoke { background: #e8e8e8cc; animation: home-smoke 2.4s ease-out infinite; }
+.home-pet { animation: home-peek 5s ease-in-out infinite; }
+.home-sway { transform-origin: bottom center; animation: home-sway 3s ease-in-out infinite; }
+.pet-decor-anchor { position: absolute; bottom: 2rem; left: 1.25rem; width: 3.5rem; height: 3.5rem; --decor-home-x: calc(50cqw - 52px); --decor-home-y: -10px; }
+.pet-decor-secondary { bottom: 1.5rem; left: 5rem; width: 2.5rem; height: 2.5rem; --decor-home-x: calc(50cqw - 112px); --decor-home-y: -18px; }
+.pet-decor-stage { position: relative; width: 100%; height: 100%; }
+.pet-decor-button { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; padding: 0; background: transparent; }
+.pet-decor-button:hover { background: transparent; }
+.pet-decor-object { display: block; font-size: 3rem; line-height: 1; transform-origin: bottom center; }
+.pet-decor-secondary .pet-decor-object { font-size: 2rem; }
+.pet-decor-actor { position: absolute; bottom: 0; left: -4px; z-index: 4; width: 64px; height: 64px; animation: decor-approach 6s ease-in-out both; }
+.pet-decor-emotion { position: absolute; top: -24px; left: 20px; font-size: 20px; animation: decor-emotion 6s both; }
+.pet-decor-arms { position: absolute; bottom: 6px; left: 10px; z-index: 5; font-size: 40px; animation: decor-emotion 6s both; }
+.pet-decor-seedling, .pet-decor-leaf { position: absolute; font-size: 2rem; opacity: 0; }
+[data-reaction="jump"] .pet-decor-actor { animation-name: decor-jump; }
+[data-reaction="hug"] .pet-decor-actor { z-index: 2; animation-name: decor-hug; }
+[data-reaction="prick"] .pet-decor-actor { animation-name: decor-prick; }
+[data-reaction="fly"] .pet-decor-actor { animation-name: decor-fly; }
+[data-reaction="fly"] .pet-decor-object { animation: decor-balloon 6s ease-in-out both; }
+[data-reaction="sniff"] .pet-decor-actor { animation-name: decor-sniff; }
+[data-reaction="regrow"] .pet-decor-object { animation: decor-break 6s ease-in-out both; }
+[data-reaction="regrow"] .pet-decor-seedling { animation: decor-regrow 6s ease-in-out both; }
+[data-reaction="regrow"] .pet-decor-leaf { animation: decor-leaf 6s ease-in-out both; }
+@keyframes decor-approach {
+  0%, 100% { transform: translate(var(--decor-home-x), var(--decor-home-y)); }
+  20%, 70% { transform: translate(24px, 0); }
+}
+@keyframes decor-jump {
+  0%, 100% { transform: translate(var(--decor-home-x), var(--decor-home-y)); }
+  20% { transform: translate(36px, 0); }
+  30%, 50% { transform: translate(0, -70px); }
+  38%, 60% { transform: translate(0, -35px) scale(1.1, .9); }
+  75% { transform: translate(24px, 0); }
+}
+@keyframes decor-hug {
+  0%, 100% { transform: translate(var(--decor-home-x), var(--decor-home-y)); }
+  25%, 65% { transform: translate(0, -12px) rotate(-5deg); }
+  40%, 55% { transform: translate(0, -12px) rotate(5deg); }
+  75% { transform: translate(28px, 0); }
+}
+@keyframes decor-prick {
+  0%, 100% { transform: translate(var(--decor-home-x), var(--decor-home-y)); }
+  22% { transform: translate(12px, 0); }
+  28% { transform: translate(36px, -25px) rotate(14deg); }
+  35%, 45%, 55% { transform: translate(40px, 0) rotate(-8deg); }
+  40%, 50%, 65% { transform: translate(40px, 0) rotate(8deg); }
+}
+@keyframes decor-fly {
+  0%, 100% { transform: translate(var(--decor-home-x), var(--decor-home-y)); }
+  20% { transform: translate(24px, 0); }
+  30% { transform: translate(0, -48px); }
+  45% { transform: translate(20px, -145px) rotate(-8deg); }
+  55% { transform: translate(42px, -170px) rotate(8deg); }
+  65% { transform: translate(52px, -120px) rotate(18deg); }
+  75% { transform: translate(64px, 0) scale(1.2, .8); }
+  83% { transform: translate(64px, -12px); }
+  90% { transform: translate(64px, 0); }
+}
+@keyframes decor-balloon {
+  0%, 25%, 100% { transform: translate(0, 0); }
+  45% { transform: translate(20px, -97px); }
+  55% { transform: translate(42px, -122px); }
+  65% { transform: translate(35px, -110px); }
+  85% { transform: translate(10px, -30px); }
+}
+@keyframes decor-sniff {
+  0%, 100% { transform: translate(var(--decor-home-x), var(--decor-home-y)); }
+  20%, 70% { transform: translate(26px, 0); }
+  30%, 45%, 60% { transform: translate(14px, 5px) rotate(-14deg); }
+  38%, 53% { transform: translate(22px, 0) rotate(-4deg); }
+}
+@keyframes decor-break {
+  0%, 24%, 95%, 100% { opacity: 1; transform: rotate(0) scale(1); }
+  30% { opacity: 1; transform: rotate(-65deg) scale(.9); }
+  38%, 78% { opacity: 0; transform: rotate(-90deg) scale(.3); }
+  90% { opacity: 1; transform: rotate(0) scale(.8); }
+}
+@keyframes decor-regrow {
+  0%, 45%, 95%, 100% { opacity: 0; transform: scale(.2); }
+  55% { opacity: 1; transform: scale(.4); }
+  78% { opacity: 1; transform: scale(1.2); }
+  90% { opacity: 0; transform: scale(1.3); }
+}
+@keyframes decor-leaf {
+  0%, 28%, 65%, 100% { opacity: 0; transform: translate(0, 0); }
+  35% { opacity: 1; transform: translate(-12px, -20px) rotate(-40deg); }
+  55% { opacity: 0; transform: translate(-24px, 20px) rotate(-90deg); }
+}
+@keyframes decor-emotion { 0%, 25%, 80%, 100% { opacity: 0; } 30%, 70% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-scene *, .home-scene *::before, .home-scene *::after { animation: none !important; transition: none !important; }
+}
+.home-bowl { background: linear-gradient(#c0392b, #8e2a20); }
+.home-bowl-water { background: linear-gradient(#2e86c1, #1b4f72); }
+@keyframes home-drift { from { transform: translateX(0); } to { transform: translateX(160vw); } }
+@keyframes home-pulse { 50% { transform: scale(1.08); } }
+@keyframes home-glow { 50% { filter: brightness(1.15); } }
+@keyframes home-smoke { 0% { opacity: 0.9; transform: translate(0, 0) scale(0.6); } 100% { opacity: 0; transform: translate(10px, -40px) scale(1.6); } }
+@keyframes home-peek { 0%, 100% { transform: translateY(30%); } 40%, 70% { transform: translateY(0); } }
+@keyframes home-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+
+@keyframes zoom-fill { from { opacity: 0; transform: scale(0.2); } to { opacity: 1; transform: scale(1); } }
+@utility animate-zoom-fill { animation: zoom-fill 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+@utility pixelated {
+  image-rendering: pixelated;
+}
+
+/* Assistant markdown */
+.prose-brasa {
+  line-height: 1.75;
+  font-size: 0.975rem;
+}
+.prose-brasa > * + * {
+  margin-top: 0.85em;
+}
+.prose-brasa h1,
+.prose-brasa h2,
+.prose-brasa h3 {
+  font-weight: 650;
+  line-height: 1.3;
+  margin-top: 1.3em;
+}
+.prose-brasa h1 {
+  font-size: 1.35rem;
+}
+.prose-brasa h2 {
+  font-size: 1.2rem;
+}
+.prose-brasa h3 {
+  font-size: 1.05rem;
+}
+.prose-brasa ul {
+  list-style: disc;
+  padding-left: 1.4em;
+}
+.prose-brasa ol {
+  list-style: decimal;
+  padding-left: 1.4em;
+}
+.prose-brasa li + li {
+  margin-top: 0.3em;
+}
+.prose-brasa li::marker {
+  color: var(--color-primary);
+}
+.prose-brasa a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-brasa strong {
+  font-weight: 650;
+  color: var(--color-accent-foreground);
+}
+.prose-brasa blockquote {
+  border-left: 3px solid var(--color-primary);
+  padding-left: 1em;
+  color: var(--color-muted-foreground);
+}
+.prose-brasa code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+  background: var(--color-muted);
+  padding: 0.15em 0.4em;
+  border-radius: 0.375rem;
+}
+.prose-brasa pre {
+  background: var(--color-sidebar);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1em 1.1em;
+  overflow-x: auto;
+}
+.prose-brasa pre code {
+  background: transparent;
+  padding: 0;
+}
+.prose-brasa table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.925em;
+}
+.prose-brasa th,
+.prose-brasa td {
+  border: 1px solid var(--color-border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+.prose-brasa th {
+  background: var(--color-muted);
+}
+.prose-brasa hr {
+  border-color: var(--color-border);
+}
+
+/* pet walks to the bowl, then bobs its head eating/drinking */
+@keyframes pet-eat { 0% { transform: translateX(-80px); opacity: 0 } 20% { transform: translateX(0); opacity: 1 } 30%,50%,70% { transform: translateY(6px) rotate(8deg) } 40%,60%,80% { transform: translateY(0) rotate(0) } 100% { transform: translateY(0) } }
+@keyframes pet-eat-bubble { 0%,25% { opacity: 0; transform: translate(-50%, 4px) } 40%,90% { opacity: 1; transform: translate(-50%, -4px) } 100% { opacity: 0 } }
+.pet-eat { animation: pet-eat 3s ease-in-out both; }
+.pet-eat-bubble { animation: pet-eat-bubble 3s ease-in-out both; }
+[data-motion="reduce"] .pet-eat, [data-motion="reduce"] .pet-eat-bubble { animation: none; }

@@ -1,0 +1,1 @@
+ALTER TABLE public.companions ADD COLUMN IF NOT EXISTS skip_sessions text[] NOT NULL DEFAULT '{}'::text[];
